@@ -10,10 +10,20 @@ import java.nio.file.Paths;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Playwright playwright = Playwright.create();
-        Browser browser = playwright.chromium().launch();
-        Page page = browser.newPage();
-        page.navigate("https://www.saucedemo.com/");
-        page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get("test.png")));
+        try (Playwright playwright = Playwright.create()) {
+
+            Browser browser = playwright.chromium().launch();
+
+            Page page = browser.newPage();
+
+            page.navigate("https://www.saucedemo.com/");
+
+            page.screenshot(
+                    new Page.ScreenshotOptions()
+                            .setPath(Paths.get("test.png"))
+            );
+
+            browser.close();
+        }
     }
 }
