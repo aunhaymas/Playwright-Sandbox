@@ -35,14 +35,7 @@ public class Main {
                             new Page.ScreenshotOptions()
                                     .setPath(Paths.get("testLogin.png"))
                     );
-                    page.locator("[data-test=\"login-credentials\"]").click();
-                    page.locator("body").press("ControlOrMeta+c");
-                    page.locator("[data-test=\"username\"]").click();
                     page.locator("[data-test=\"username\"]").fill("standard_user");
-                    page.locator("[data-test=\"login-password\"]").click();
-                    page.locator("body").press("ControlOrMeta+c");
-                    page.locator("[data-test=\"password\"]").click(new Locator.ClickOptions()
-                            .setModifiers(Arrays.asList(KeyboardModifier.CONTROLORMETA)));
                     page.locator("[data-test=\"password\"]").fill("secret_sauce");
                     page.locator("[data-test=\"login-button\"]").click();
                     page.locator("[data-test=\"add-to-cart-sauce-labs-backpack\"]").click();
